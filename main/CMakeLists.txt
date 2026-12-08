@@ -1,11 +1,14 @@
 idf_component_register(
     SRCS
         "main.c"
-        "app_fs.c"
-        "edge_agent_version.c"
-        "http_server_adapter.c"
+        "fs/app_fs.c"
+        "version/edge_agent_version.c"
+        "web/http_server_adapter.c"
     INCLUDE_DIRS
         "."
+        "fs"
+        "version"
+        "web"
     REQUIRES
         app_claw
         app_config
