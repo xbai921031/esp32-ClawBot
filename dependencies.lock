@@ -35,6 +35,6 @@ direct_dependencies:
 - espressif/esp_websocket_client
 - idf
 - jbrilha/esp_lcd_st7789
-manifest_hash: 56d8adc840243acb93cf4db180f299fdd86741953c56a2ccf5c592098303ba10
+manifest_hash: 9523579de2feda07d0771010e1d8c869aaf83e7bbac8f532578c641e67e641b3
 target: esp32s3
 version: 3.0.0

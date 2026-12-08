@@ -64,12 +64,31 @@ static char *join_url(const char *base_url, const char *path)
 {
     bool base_has_slash;
     bool path_has_slash;
+    size_t base_len;
+    size_t path_len;
+    size_t cmp_len;
 
     if (!base_url || !path) {
         return NULL;
     }
 
-    base_has_slash = base_url[0] && base_url[strlen(base_url) - 1] == '/';
+    base_len = strlen(base_url);
+    path_len = strlen(path);
+
+    /* Idempotent guard: if the caller already pasted the endpoint path into
+     * base_url (e.g. "https://api.deepseek.com/chat/completions"), do not
+     * append it a second time, which would yield a broken URL like
+     * ".../chat/completions/chat/completions". Trailing slashes are ignored. */
+    cmp_len = base_len;
+    while (cmp_len > 0 && base_url[cmp_len - 1] == '/') {
+        cmp_len--;
+    }
+    if (path_len > 0 && cmp_len >= path_len &&
+            strncmp(base_url + (cmp_len - path_len), path, path_len) == 0) {
+        return dup_printf("%.*s", (int)cmp_len, base_url);
+    }
+
+    base_has_slash = base_url[0] && base_url[base_len - 1] == '/';
     path_has_slash = path[0] == '/';
     if (base_has_slash && path_has_slash) {
         return dup_printf("%s%s", base_url, path + 1);
