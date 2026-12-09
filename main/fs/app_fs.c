@@ -42,7 +42,8 @@ const char *app_fs_system_base_path(void)
 
 static esp_err_t app_fs_init_system(void)
 {
-    const esp_vfs_fat_mount_config_t mount_config = {
+    const esp_vfs_fat_mount_config_t mount_config =
+    {
         .format_if_mount_failed = true,
         .max_files = 4,
         .allocation_unit_size = 4096,
@@ -50,9 +51,10 @@ static esp_err_t app_fs_init_system(void)
         .use_one_fat = false,
     };
     esp_err_t ret = esp_vfs_fat_spiflash_mount_rw_wl(
-        s_system_base_path, APP_FS_SYSTEM_PARTITION_LABEL,
-        &mount_config, &s_wl_handle);
-    if (ret != ESP_OK) {
+                        s_system_base_path, APP_FS_SYSTEM_PARTITION_LABEL,
+                        &mount_config, &s_wl_handle);
+    if(ret != ESP_OK)
+    {
         ESP_LOGE(TAG, "Failed to mount system partition: %s", esp_err_to_name(ret));
         return ret;
     }
@@ -62,7 +64,8 @@ static esp_err_t app_fs_init_system(void)
 
 static esp_err_t app_fs_init_storage(void)
 {
-    const esp_vfs_fat_mount_config_t mount_config = {
+    const esp_vfs_fat_mount_config_t mount_config =
+    {
         .format_if_mount_failed = true,
         .max_files = 8,
         .allocation_unit_size = 4096,
@@ -70,9 +73,10 @@ static esp_err_t app_fs_init_storage(void)
         .use_one_fat = false,
     };
     esp_err_t ret = esp_vfs_fat_spiflash_mount_rw_wl(
-        s_storage_base_path, APP_FS_STORAGE_PARTITION_LABEL,
-        &mount_config, &s_wl_handle);
-    if (ret != ESP_OK) {
+                        s_storage_base_path, APP_FS_STORAGE_PARTITION_LABEL,
+                        &mount_config, &s_wl_handle);
+    if(ret != ESP_OK)
+    {
         ESP_LOGE(TAG, "Failed to mount storage partition: %s", esp_err_to_name(ret));
         return ret;
     }
@@ -82,7 +86,8 @@ static esp_err_t app_fs_init_storage(void)
 
 static esp_err_t app_fs_init_ramfs(void)
 {
-    const claw_ramfs_config_t config = {
+    const claw_ramfs_config_t config =
+    {
         .base_path = s_ramfs_base_path,
         .max_files = APP_FS_RAMFS_MAX_FILES,
         .max_bytes = APP_FS_RAMFS_MAX_BYTES,
@@ -99,7 +104,8 @@ esp_err_t app_fs_init(void)
     ESP_RETURN_ON_ERROR(app_fs_init_system(), TAG, "Failed to mount system FATFS");
     ESP_RETURN_ON_ERROR(app_fs_init_storage(), TAG, "Failed to mount storage FATFS");
     esp_err_t ret = app_fs_init_ramfs();
-    if (ret != ESP_OK) {
+    if(ret != ESP_OK)
+    {
         ESP_LOGW(TAG, "RAMFS init failed (%s), continuing without RAMFS", esp_err_to_name(ret));
     }
     app_fs_create_default_router_rules();
@@ -133,14 +139,16 @@ esp_err_t app_fs_create_default_router_rules(void)
     const char *path = "/fatfs/router_rules/router_rules.json";
     struct stat st;
 
-    if (stat(path, &st) == 0) {
+    if(stat(path, &st) == 0)
+    {
         return ESP_OK;  /* already exists */
     }
 
     mkdir(dir, 0755);
 
     int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if (fd < 0) {
+    if(fd < 0)
+    {
         ESP_LOGE(TAG, "Failed to create %s", path);
         return ESP_FAIL;
     }

@@ -18,7 +18,7 @@ StackType_t OsTask1Stack[8192];
 StackType_t OsTask2Stack[8192];
 
 /* Agent task */
-static void OsTask1(void* arg)
+static void OsTask1(void *arg)
 {
     while(1)
     {
@@ -29,7 +29,7 @@ static void OsTask1(void* arg)
 }
 
 /**/
-static void OsTask2(void* arg)
+static void OsTask2(void *arg)
 {
     while(1)
     {
@@ -41,22 +41,22 @@ static void OsTask2(void* arg)
 void OS_Init(void)
 {
     OsTask1Handle = xTaskCreateStatic(
-        OsTask1,
-        "OsTask1",
-        8192,
-        NULL,
-        4,
-        OsTask1Stack,
-        &OsTask1TCB);
+                        OsTask1,
+                        "OsTask1",
+                        8192,
+                        NULL,
+                        4,
+                        OsTask1Stack,
+                        &OsTask1TCB);
 
     OsTask2Handle = xTaskCreateStatic(
-        OsTask2,
-        "OsTask2",
-        8192,
-        NULL,
-        3,
-        OsTask2Stack,
-        &OsTask2TCB);
+                        OsTask2,
+                        "OsTask2",
+                        8192,
+                        NULL,
+                        3,
+                        OsTask2Stack,
+                        &OsTask2TCB);
 }
 
 void OS_Start(void)

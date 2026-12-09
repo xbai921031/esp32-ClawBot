@@ -1,11 +1,13 @@
 idf_component_register(
     SRCS
         "main.c"
+        "lcd/lcd.c"
         "fs/app_fs.c"
         "version/edge_agent_version.c"
         "web/http_server_adapter.c"
     INCLUDE_DIRS
         "."
+        "lcd"
         "fs"
         "version"
         "web"
@@ -24,6 +26,9 @@ idf_component_register(
         vfs
         wear_levelling
         cjson
+        esp_driver_gpio
+        esp_driver_spi
+        u8g2_st7305
     PRIV_REQUIRES
         esp_system
         esp_app_format

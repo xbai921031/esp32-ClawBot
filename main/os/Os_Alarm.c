@@ -6,9 +6,9 @@
 #include "Os_Alarm.h"
 #include "esp_rom_sys.h"
 
-static void AlarmCallback(void* arg)
+static void AlarmCallback(void *arg)
 {
-    Os_Alarm_t* alarm = (Os_Alarm_t*)arg;
+    Os_Alarm_t *alarm = (Os_Alarm_t *)arg;
 
     BaseType_t hpw = pdFALSE;
     vTaskNotifyGiveFromISR(*(alarm->task), &hpw);
@@ -31,10 +31,12 @@ void Os_AlarmInit(void)
 {
     for(uint32_t i = 0; i < OS_ALARM_NUM; i++)
     {
-        esp_timer_create_args_t args = {
+        esp_timer_create_args_t args =
+        {
             .callback = AlarmCallback,
             .arg = &OsAlarmTable[i],
-            .name = "OsAlarm"};
+            .name = "OsAlarm"
+        };
 
         esp_timer_create(&args, &OsAlarmTable[i].timer);
 

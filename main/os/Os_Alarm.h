@@ -11,11 +11,11 @@
 
 typedef struct
 {
-    TaskHandle_t* task;
+    TaskHandle_t *task;
     uint64_t offset_us;
     uint64_t period_us;
     esp_timer_handle_t timer;
-}Os_Alarm_t;
+} Os_Alarm_t;
 
 extern TaskHandle_t OsTask1Handle;
 extern TaskHandle_t OsTask2Handle;
