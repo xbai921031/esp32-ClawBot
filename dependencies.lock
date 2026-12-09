@@ -23,18 +23,10 @@ dependencies:
     source:
       type: idf
     version: 6.0.1
-  jbrilha/esp_lcd_st7789:
-    component_hash: 95b5a7ed16de15546d37d5ab4abce3b1d8b9ed418ec8b6d06ac8890f082e4188
-    dependencies: []
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    version: 1.0.2
 direct_dependencies:
 - espressif/cjson
 - espressif/esp_websocket_client
 - idf
-- jbrilha/esp_lcd_st7789
-manifest_hash: 56d8adc840243acb93cf4db180f299fdd86741953c56a2ccf5c592098303ba10
+manifest_hash: 93b6750b1b68bebe21e3a8fbdeda24fcc001cd1955505729d25bbdc02f942ebb
 target: esp32s3
 version: 3.0.0
