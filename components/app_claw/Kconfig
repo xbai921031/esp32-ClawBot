@@ -423,13 +423,6 @@ menu "App Claw Config"
                 Enable the LED strip Lua module and keep app_claw's direct dependency
                 on lua_module_led_strip when Lua capability is enabled.
 
-        config APP_CLAW_LUA_MODULE_LVGL
-            bool "Enable LVGL Lua module"
-            default y
-            help
-                Enable the LVGL Lua module and keep app_claw's direct dependency
-                on lua_module_lvgl when Lua capability is enabled.
-
         config APP_CLAW_LUA_MODULE_MAGNETOMETER
             bool "Enable magnetometer Lua module"
             default n

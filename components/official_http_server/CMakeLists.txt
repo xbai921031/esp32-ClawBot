@@ -19,7 +19,6 @@ set(http_server_requires
     claw_cap
     esp_http_server
     heap
-    lvgl
 )
 
 idf_component_register(

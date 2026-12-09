@@ -15,8 +15,8 @@
 #include <stdbool.h>
 #define LV_USE_QRCODE 1
 #define QRCODEGEN_TEST
-#include "lvgl/src/libs/qrcode/qrcodegen.h"
-#include "lvgl/src/libs/qrcode/qrcodegen.c"
+#include "qrcode/qrcodegen.h"
+#include "qrcode/qrcodegen.c"
 
 extern const uint8_t index_html_gz_start[] asm("_binary_index_html_gz_start");
 extern const uint8_t index_html_gz_end[]   asm("_binary_index_html_gz_end");
