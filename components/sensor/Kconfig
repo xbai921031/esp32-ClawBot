@@ -1,0 +1,28 @@
+menu "Sensor (SHTC3)"
+
+    config SENSOR_I2C_PORT
+        int "I2C port number"
+        range 0 1
+        default 0
+        help
+            I2C 控制器编号，SHTC3 接在 I2C0。
+
+    config SENSOR_I2C_SCL_GPIO
+        int "I2C SCL GPIO"
+        default 14
+        help
+            SHTC3 的 SCL 引脚。ESP32-S3-RLCD-4.2 板载为 GPIO14。
+
+    config SENSOR_I2C_SDA_GPIO
+        int "I2C SDA GPIO"
+        default 13
+        help
+            SHTC3 的 SDA 引脚。ESP32-S3-RLCD-4.2 板载为 GPIO13。
+
+    config SENSOR_I2C_SPEED_HZ
+        int "I2C clock speed (Hz)"
+        default 400000
+        help
+            SHTC3 支持 400kHz 快速模式。
+
+endmenu

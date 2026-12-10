@@ -29,6 +29,7 @@ idf_component_register(
         esp_driver_gpio
         esp_driver_spi
         u8g2_st7305
+        sensor
     PRIV_REQUIRES
         esp_system
         esp_app_format

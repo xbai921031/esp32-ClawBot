@@ -23,6 +23,7 @@
 #include "http_server.h"
 #include "claw_paths.h"
 #include "lcd.h"
+#include "sensor.h"
 
 
 static const char *TAG = "app";
@@ -164,6 +165,11 @@ void app_main(void)
     if(lcd_init() != ESP_OK)
     {
         ESP_LOGW(TAG, "LCD init failed, continuing");
+    }
+
+    if(sensor_init() != ESP_OK)
+    {
+        ESP_LOGW(TAG, "Sensor init failed, continuing");
     }
 
 
