@@ -1,3 +1,4 @@
+CONFIG_IDF_TARGET="esp32s3"
 # ESP-Claw Minimal with WeChat - sdkconfig defaults
 # ESP-IDF 6.0.1
 
