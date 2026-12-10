@@ -12,10 +12,10 @@
 extern "C" {
 #endif
 
-/* 初始化 SHTC3 温湿度传感器（I2C0，引脚由 Kconfig 配置） */
+/* Bring up SHTC3 on I2C0. Pins and clock come from Kconfig. */
 esp_err_t sensor_init(void);
 
-/* 读取一次温湿度：temp 单位 °C，humi 单位 %RH */
+/* Single read. temp in Celsius, humi in %RH. */
 esp_err_t sensor_read(float *temp, float *humi);
 
 #ifdef __cplusplus

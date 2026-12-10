@@ -31,7 +31,10 @@ static char s_ip_str[16], s_ap_ip_str[16], s_ap_ssid_str[33];
 
 static esp_err_t adapter_get_wifi_status(http_server_wifi_status_t *status)
 {
-    if(!status) return ESP_ERR_INVALID_ARG;
+    if(!status)
+    {
+        return ESP_ERR_INVALID_ARG;
+    }
     memset(status, 0, sizeof(*status));
     esp_netif_t *n = esp_netif_get_handle_from_ifkey("STA_DEF");
     if(n)
@@ -97,10 +100,16 @@ static esp_err_t adapter_wechat_login_start(const char *account_id, bool force)
 
 static esp_err_t adapter_wechat_login_get_status(http_server_wechat_login_status_t *out)
 {
-    if(!out) return ESP_ERR_INVALID_ARG;
+    if(!out)
+    {
+        return ESP_ERR_INVALID_ARG;
+    }
     cap_im_wechat_qr_login_status_t raw = {0};
     esp_err_t err = cap_im_wechat_qr_login_get_status(&raw);
-    if(err != ESP_OK) return err;
+    if(err != ESP_OK)
+    {
+        return err;
+    }
 
     memset(out, 0, sizeof(*out));
     out->active     = raw.active;

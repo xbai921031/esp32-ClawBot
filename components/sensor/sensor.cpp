@@ -24,7 +24,7 @@ esp_err_t sensor_init(void)
         return ESP_OK;
     }
 
-    /* 总线和器件句柄只创建一次，重复 add_device 会返回 INVALID_STATE */
+    /* Bus and device handles are created once; repeated add_device returns INVALID_STATE. */
     if(s_bus == NULL)
     {
         s_bus = new I2cMasterBus(CONFIG_SENSOR_I2C_SCL_GPIO, CONFIG_SENSOR_I2C_SDA_GPIO, CONFIG_SENSOR_I2C_PORT);

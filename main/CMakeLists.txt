@@ -1,16 +1,24 @@
 idf_component_register(
     SRCS
         "main.c"
-        "lcd/lcd.c"
-        "fs/app_fs.c"
-        "version/edge_agent_version.c"
+        "sys/sys_boot.c"
+        "wifi/wifi.c"
+        "agent/agent_boot.c"
+        "web/http_server_boot.c"
         "web/http_server_adapter.c"
+        "fs/fs_boot.c"
+        "fs/app_fs.c"
+        "lcd/lcd.c"
+        "version/edge_agent_version.c"
     INCLUDE_DIRS
         "."
-        "lcd"
-        "fs"
-        "version"
+        "sys"
+        "wifi"
+        "agent"
         "web"
+        "fs"
+        "lcd"
+        "version"
     REQUIRES
         app_claw
         app_config
