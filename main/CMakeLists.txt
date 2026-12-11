@@ -9,6 +9,7 @@ idf_component_register(
         "fs/fs_boot.c"
         "fs/app_fs.c"
         "lcd/lcd.c"
+        "key_input/key_input.c"
         "version/edge_agent_version.c"
     INCLUDE_DIRS
         "."
@@ -18,6 +19,7 @@ idf_component_register(
         "web"
         "fs"
         "lcd"
+        "key_input"
         "version"
     REQUIRES
         app_claw
@@ -36,6 +38,7 @@ idf_component_register(
         cjson
         esp_driver_gpio
         esp_driver_spi
+        esp_timer
         u8g2_st7305
         sensor
     PRIV_REQUIRES
