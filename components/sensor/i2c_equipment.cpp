@@ -24,7 +24,6 @@ Shtc3Port::Shtc3Port(I2cMasterBus &i2cbus) : i2cbus_(i2cbus)
     Shtc3_SoftReset();
     vTaskDelay(pdMS_TO_TICKS(20)); //20MS
     Shtc3_GetId();
-    ESP_LOGI(TAG, "ID:%04x", shtc3_id);
 }
 
 Shtc3Port::~Shtc3Port()

@@ -10,6 +10,9 @@
 #include <esp_log.h>
 #include "i2c_bsp.h"
 #include "i2c_equipment.h"
+#include "rtc_types.h"
+
+static Pcf85063Port *s_rtc = NULL;
 
 static const char *TAG = "sensor";
 
@@ -41,6 +44,16 @@ esp_err_t sensor_init(void)
         return ESP_FAIL;
     }
 
+    if(s_rtc == NULL)
+    {
+        s_rtc = new Pcf85063Port(*s_bus);
+    }
+
+    if(s_rtc->Rtc_Init() != ESP_OK)
+    {
+        ESP_LOGW(TAG, "PCF85063 not ready");
+    }
+
     s_ready = true;
     ESP_LOGI(TAG, "SHTC3 ready, id=0x%04x", s_shtc3->Shtc3_GetShtc3Id());
     return ESP_OK;
@@ -59,4 +72,24 @@ esp_err_t sensor_read(float *temp, float *humi)
     }
 
     return ESP_OK;
+}
+
+esp_err_t sensor_read_rtc(rtc_time_t *out)
+{
+    if(!s_ready || s_rtc == NULL || out == NULL)
+    {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    return s_rtc->Rtc_Read(out);
+}
+
+esp_err_t sensor_write_rtc(const rtc_time_t *in)
+{
+    if(!s_ready || s_rtc == NULL || in == NULL)
+    {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    return s_rtc->Rtc_Write(in);
 }

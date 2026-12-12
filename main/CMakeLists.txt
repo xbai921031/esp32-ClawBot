@@ -9,7 +9,12 @@ idf_component_register(
         "fs/fs_boot.c"
         "fs/app_fs.c"
         "lcd/lcd.c"
+        "weather_tower/weather_bg.c"
+        "weather_tower/weather_tower.c"
         "key_input/key_input.c"
+        "magic_center/magic_center.c"
+        "common_room/common_room.c"
+        "common_room/room_bg.c"
         "version/edge_agent_version.c"
     INCLUDE_DIRS
         "."
@@ -19,7 +24,10 @@ idf_component_register(
         "web"
         "fs"
         "lcd"
+        "weather_tower"
         "key_input"
+        "magic_center"
+        "common_room"
         "version"
     REQUIRES
         app_claw

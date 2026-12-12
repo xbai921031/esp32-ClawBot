@@ -19,6 +19,8 @@
 #include "lcd.h"
 #include "sensor.h"
 #include "key_input.h"
+#include "magic_center.h"
+#include "rtc_types.h"
 
 static const char *TAG = "app";
 
@@ -56,6 +58,27 @@ void app_main(void)
         ESP_LOGW(TAG, "Sensor init failed, continuing");
     }
 
+    rtc_time_t now = { 0 };
+    bool       valid;
+
+    valid = (sensor_read_rtc(&now) == ESP_OK) &&
+            (now.year >= 2024) && (now.month >= 1) && (now.month <= 12) &&
+            (now.day >= 1) && (now.day <= 31) &&
+            (now.hour <= 23) && (now.minute <= 59) && (now.second <= 59);
+
+    if(!valid)
+    {
+        rtc_time_t set = { 2026, 12, 12, 17, 0, 0, 6 };
+
+        ESP_LOGW(TAG, "RTC invalid, seeding default time");
+        (void)sensor_write_rtc(&set);
+    }
+    else
+    {
+        ESP_LOGI(TAG, "RTC kept: %04d-%02d-%02d %02d:%02d:%02d",
+                    now.year, now.month, now.day, now.hour, now.minute, now.second);
+    }
+
     if(key_input_init() != ESP_OK)
     {
         ESP_LOGW(TAG, "Key input init failed, continuing");
@@ -83,10 +106,16 @@ void app_main(void)
         ESP_LOGW(TAG, "Agent start failed, continuing");
     }
 
-    if(xTaskCreate(key_probe_task, "key_probe", 2048, NULL, 2, NULL) != pdPASS)
+    // if(xTaskCreate(key_probe_task, "key_probe", 2048, NULL, 2, NULL) != pdPASS)
+    // {
+    //     ESP_LOGW(TAG, "Key probe task create failed");
+    // }
+
+    if(magic_center_init() != ESP_OK)
     {
-        ESP_LOGW(TAG, "Key probe task create failed");
+        ESP_LOGW(TAG, "Magic center start failed, continuing");
     }
+
 
     ESP_LOGI(TAG, "ESP-Claw started");
 }

@@ -7,6 +7,7 @@
 #define I2C_EQUIPMENT_H
 
 #include "i2c_bsp.h"
+#include "rtc_types.h"
 
 typedef enum
 {
@@ -53,6 +54,26 @@ public:
     etError  Shtc3_SoftReset();
     uint16_t Shtc3_GetShtc3Id();
     uint8_t  Shtc3_ReadTempHumi(float *t, float *h);
+};
+
+class Pcf85063Port
+{
+private:
+    const char *TAG            = "PCF85063";
+    const uint8_t RtcAddress   = 0x51;
+    I2cMasterBus &i2cbus_;
+    i2c_master_dev_handle_t I2c_DevRtc = NULL;
+
+    static uint8_t BcdToDec(uint8_t value);
+    static uint8_t DecToBcd(uint8_t value);
+
+public:
+    Pcf85063Port(I2cMasterBus &i2cbus);
+    ~Pcf85063Port();
+
+    esp_err_t Rtc_Init(void);
+    esp_err_t Rtc_Read(rtc_time_t *out);
+    esp_err_t Rtc_Write(const rtc_time_t *in);
 };
 
 #endif

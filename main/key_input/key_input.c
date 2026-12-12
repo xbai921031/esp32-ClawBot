@@ -190,10 +190,6 @@ esp_err_t key_input_init(void)
 
     s_ready = true;
 
-    ESP_LOGI(TAG, "ready: key=%d idle=%d active=%d level=%d | boot=%d idle=%d active=%d level=%d",
-             (int)KEY_PIN, KEY_BTN_DEACTIVE, KEY_BTN_ACTIVE, gpio_get_level(KEY_PIN),
-             (int)BOOT_PIN, BOOT_BTN_DEACTIVE, BOOT_BTN_ACTIVE, gpio_get_level(BOOT_PIN));
-
     key_check_idle_level("KEY", &s_key);
     key_check_idle_level("BOOT", &s_boot);
 

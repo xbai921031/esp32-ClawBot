@@ -2,6 +2,7 @@ idf_component_register(
     SRCS
         "i2c_bsp.cpp"
         "i2c_equipment.cpp"
+        "i2c_equipment_rtc.cpp"
         "sensor.cpp"
     INCLUDE_DIRS
         "include"
